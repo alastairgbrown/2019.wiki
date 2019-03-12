@@ -11,7 +11,8 @@ There is a Top Register (**RT**) this contains the top most item of the stack, a
 There is a Next Register (**RN**) this contains the next item under top of stack and is used for STW and dual word ALU functions i.e. (**ADD**)
 
 ## Opcode Descriptions
-     ISA 5 needs an extra opcode EXT to represent all its functions, this is not present in ISA6
+
+**ISA 5 needs an extra opcode EXT to represent all its functions, this is not present in ISA6**
 
 **LDW** - Load word from memory
 Binary Code ISA 5 : 1 0000 - ISA 6 : 10 0000
@@ -29,4 +30,18 @@ Function : Writes RN to the memory word pointed to by SP, and then increments SP
 Binary Code ISA 5 : 1 0011 - ISA 6 : 10 0011
 Function : RT is replaced by RN. RN is replaced by the memory word pointed to by SP, then decrements SP
 
+**SWP** - Swap the values of RT and RN
+Binary Code ISA 5 : 1 0100 - ISA 6 : 10 0100
+Function : RT and RN swap values
 
+**JNZ** - Jump execution to the word and slot pointed to by RT, if RT is not zero - Pop RT always
+Binary Code ISA 5 : 1 0101 - ISA 6 : 10 0101
+Function : if RT is not zero then PC and Slot are replaced by RT. RT is replaced by RN, RN is replaced by the memory word pointed to by SP, then decrements SP
+
+**JSR** - Jump execution to the word and slot pointed to by RT, RT is replaced by the return address.
+Binary Code ISA 5 : 1 0110 - ISA 6 : 10 0110
+Function : RT and PC', Slot' (next address) pair swap values
+
+**EXT** - Extend ISA5 Opcodes
+Binary Code ISA 5 : 1 0111 - ISA 6 : 10 0111
+Function : For ISA5 only, Prefix certain opcodes with EXT

@@ -8,6 +8,25 @@ There is a Stack Pointer (**SP**) this points to whole words in memory - it can 
 
 There is a Top Register (**RT**) this contains the top most item of the stack, and is used to reference memory for load word (**LDW**) and store word (**STW**) operations and all ALU operations
 
-There is a Next Register (**RN**) this contains the next item under top of stack and is used for store word (**STW**) and dual word ALU functions i.e. (**ADD**)
+There is a Next Register (**RN**) this contains the next item under top of stack and is used for STW and dual word ALU functions i.e. (**ADD**)
+
+## Opcode Descriptions
+     ISA 5 needs an extra opcode EXT to represent all its functions, this is not present in ISA6
+
+**LDW** - Load word from memory
+Binary Code ISA 5 : 1 0000 - ISA 6 : 10 0000
+Function : Replaces RT with the memory word pointed to by RT in memory
+
+**STW** - Store word in memory
+Binary Code ISA 5 : 1 0001 - ISA 6 : 10 0001
+Function : Writes RN to the memory word pointed to by RT
+
+**PSH** - Push RT onto stack
+Binary Code ISA 5 : 1 0010 - ISA 6 : 10 0010
+Function : Writes RN to the memory word pointed to by SP, and then increments SP. RT is written into RN.
+
+**POP** - Pop stack to RN
+Binary Code ISA 5 : 1 0011 - ISA 6 : 10 0011
+Function : RT is replaced by RN. RN is replaced by the memory word pointed to by SP, then decrements SP
 
 

@@ -14,6 +14,12 @@ There is a Next Register (**RN**) this contains the next item under top of stack
 
 **ISA 5 needs an extra opcode EXT to represent all its functions, this is not present in ISA6**
 
+### **PFX** - prefix RT
+
+Binary Code ISA5 : 0 nnnn - ISA 6 : 0n nnnn
+
+Function : if the compile flag PFXPSH is set then a push of RT to the stack is first performed if **PF** is set. The least significant bits of the PFX opcode (4 bit for ISA5 5 bits for ISA6) are
+
 ### **LDW** - Load word from memory
 
 Binary Code ISA 5 : 1 0000 - ISA 6 : 10 0000
